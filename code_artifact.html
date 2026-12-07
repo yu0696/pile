@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>유준형 - 프로필 카드</title>
+    <style>
+        /* 기본 초기화 및 시스템 한국어 폰트 설정 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* 외부 라이브러리 없이 깔끔한 한국어 시스템 폰트 스택 사용 */
+            font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "맑은 고딕", sans-serif;
+            /* 조건 1: 화면 정중앙 배치를 위한 Flexbox */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            /* 조건 2: 보라색 그라데이션 배경 */
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #2d3748;
+        }
+
+        /* 조건 1 & 5: 흰색 둥근 프로필 카드 */
+        .profile-card {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 380px;
+            border-radius: 28px;
+            padding: 44px 32px;
+            text-align: center;
+            /* 깊이감을 주는 부드러운 그림자 */
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18), 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+
+        /* 카드 전체 호버 시 미세한 부상 효과 */
+        .profile-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 26px 50px rgba(0, 0, 0, 0.22), 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 조건 3: 카드 상단 큰 원형 이미지 플레이스홀더 (회색 동그라미) */
+        .avatar-placeholder {
+            width: 132px;
+            height: 132px;
+            margin: 0 auto 24px auto;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #e2e8f0, #cbd5e1);
+            border: 4px solid #f8fafc;
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.08), 0 6px 16px rgba(102, 126, 234, 0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-card:hover .avatar-placeholder {
+            transform: scale(1.03);
+        }
+
+        /* 플레이스홀더 내부 미니멀 사람 실루엣 아이콘 (순수 CSS) */
+        .avatar-placeholder::before {
+            content: "";
+            width: 40px;
+            height: 40px;
+            background-color: #94a3b8;
+            border-radius: 50%;
+            position: absolute;
+            top: 28px;
+        }
+
+        .avatar-placeholder::after {
+            content: "";
+            width: 76px;
+            height: 46px;
+            background-color: #94a3b8;
+            border-radius: 38px 38px 0 0;
+            position: absolute;
+            bottom: -4px;
+        }
+
+        /* 조건 4: 이름 스타일 및 호버 색상 변경 효과 */
+        .profile-name {
+            font-size: 1.85rem;
+            font-weight: 800;
+            color: #1a202c;
+            letter-spacing: -0.03em;
+            margin-bottom: 8px;
+            display: inline-block;
+            cursor: pointer;
+            transition: color 0.3s ease, transform 0.2s ease;
+        }
+
+        /* 이름에 마우스를 올리면 색이 부드럽게 바뀌는 효과 */
+        .profile-name:hover {
+            color: #667eea;
+            transform: scale(1.03);
+        }
+
+        /* 조건 4: 한줄소개 (인하대학생) */
+        .profile-bio {
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #64748b;
+            margin-bottom: 28px;
+            letter-spacing: -0.01em;
+        }
+
+        /* 구분선 */
+        .divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #e2e8f0, transparent);
+            margin-bottom: 24px;
+        }
+
+        /* 좋아하는 것 섹션 제목 */
+        .favorites-title {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #94a3b8;
+            letter-spacing: 0.06em;
+            margin-bottom: 14px;
+        }
+
+        /* 조건 4: 좋아하는 것 3가지 리스트 */
+        .favorites-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .favorite-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background-color: #f8fafc;
+            border: 1px solid #edf2f7;
+            padding: 13px 18px;
+            border-radius: 16px;
+            font-size: 1.02rem;
+            font-weight: 600;
+            color: #334155;
+            transition: all 0.25s ease;
+        }
+
+        .favorite-item:hover {
+            background-color: #f3f0ff;
+            border-color: #d6bcfa;
+            color: #553c9a;
+            transform: translateX(4px);
+        }
+
+        .favorite-emoji {
+            font-size: 1.25rem;
+            line-height: 1;
+        }
+
+        /* 모바일 화면 대응 */
+        @media (max-width: 420px) {
+            .profile-card {
+                padding: 36px 24px;
+                border-radius: 24px;
+            }
+
+            .avatar-placeholder {
+                width: 116px;
+                height: 116px;
+            }
+
+            .avatar-placeholder::before {
+                width: 34px;
+                height: 34px;
+                top: 24px;
+            }
+
+            .avatar-placeholder::after {
+                width: 66px;
+                height: 40px;
+            }
+
+            .profile-name {
+                font-size: 1.65rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="profile-card">
+        <!-- 상단 원형 이미지 플레이스홀더 -->
+        <div class="avatar-placeholder" role="img" aria-label="프로필 이미지 플레이스홀더"></div>
+
+        <!-- 이름 (마우스 호버 시 색상 전환) -->
+        <h1 class="profile-name">유준형</h1>
+
+        <!-- 한줄소개 -->
+        <p class="profile-bio">인하대학생</p>
+
+        <div class="divider"></div>
+
+        <!-- 좋아하는 것 3가지 -->
+        <section aria-label="좋아하는 것">
+            <h2 class="favorites-title">좋아하는 것</h2>
+            <ul class="favorites-list">
+                <li class="favorite-item">
+                    <span class="favorite-emoji" aria-hidden="true">🏀</span>
+                    <span>농구</span>
+                </li>
+                <li class="favorite-item">
+                    <span class="favorite-emoji" aria-hidden="true">🍎</span>
+                    <span>과일</span>
+                </li>
+                <li class="favorite-item">
+                    <span class="favorite-emoji" aria-hidden="true">🎮</span>
+                    <span>게임</span>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+</body>
+</html>
